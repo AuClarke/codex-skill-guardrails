@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex防失控"
+  short_description: "Keep Codex bounded evidence based and interaction verified"
+  default_prompt: "Use $codex-guardrails to keep Codex bounded, evidence-based, and verified while working."
