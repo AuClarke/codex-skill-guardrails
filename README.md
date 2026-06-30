@@ -28,13 +28,22 @@ AI Agent 最常见的事故不是“不会做”，而是：
 
 ```bash
 git clone https://github.com/AuClarke/codex-skill-guardrails.git
-ln -s "$PWD/codex-skill-guardrails/codex-guardrails" ~/.codex/skills/codex-guardrails
+cd codex-skill-guardrails
+mkdir -p ~/.codex/skills
+ln -s "$PWD/codex-guardrails" ~/.codex/skills/codex-guardrails
 ```
 
 如果已经在仓库目录内：
 
 ```bash
+mkdir -p ~/.codex/skills
 ln -s "$PWD/codex-guardrails" ~/.codex/skills/codex-guardrails
+```
+
+## 卸载
+
+```bash
+rm ~/.codex/skills/codex-guardrails
 ```
 
 ## 如何触发
@@ -59,6 +68,24 @@ Use $codex-guardrails 做这个任务，完成前必须说明验证了什么。
 | 视频 | 确认时长并采样关键帧 |
 | 代码 / 应用 | 跑测试或打开关键流程；没跑要说明 |
 | 最新联网回答 | 联网查证并附来源 |
+
+## 使用示例
+
+用户说：
+
+```text
+帮我改这个仓库的问题，自己检查，有问题自行修改。
+```
+
+Codex 应该至少做到：
+
+```text
+范围：只处理相关仓库和文件
+证据：读取当前文件和 git 状态
+修改：只改发现的问题
+验证：运行结构检查、语法检查或页面/文件预览
+回报：说明改了什么、验证了什么、没验证什么
+```
 
 ## 什么时候必须停？
 
